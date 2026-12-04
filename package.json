@@ -6,12 +6,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mishv123/roadplan.git"
+    "url": "git+https://github.com/mishv123/roadplan-app.git"
   },
   "bugs": {
-    "url": "https://github.com/mishv123/roadplan/issues"
+    "url": "https://github.com/mishv123/roadplan-app/issues"
   },
-  "homepage": "https://github.com/mishv123/roadplan",
+  "homepage": "https://github.com/mishv123/roadplan-app",
   "engines": {
     "node": ">=20"
   },
