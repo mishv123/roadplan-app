@@ -1,0 +1,341 @@
+/* Home — Bridge Console (Tactical Telemetry). Tokeny Fazy 2, zero radius. */
+
+.home {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+/* ── DYREKTYWA (hero) ─────────────────────────────────────────── */
+.dir {
+  background: var(--bg-raised);
+  border: 1px solid var(--grid-line);
+  border-left: 6px solid var(--accent);
+  padding: var(--space-5);
+  /* pasy hazardowe w tle prawej krawędzi — subtelny akcent konsoli */
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0,
+    transparent 14px,
+    color-mix(in srgb, var(--accent) 5%, transparent) 14px,
+    color-mix(in srgb, var(--accent) 5%, transparent) 16px
+  );
+}
+
+.dir-kicker {
+  color: var(--text-dim);
+  margin-bottom: var(--space-3);
+}
+.dir-kicker::before {
+  content: '';
+}
+
+.dir-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-5);
+  flex-wrap: wrap;
+}
+
+.dir-body {
+  font-size: clamp(24px, 3.4vw, 40px);
+  flex: 1 1 60%;
+}
+.dir-clear {
+  color: var(--ok);
+}
+.dir-sub {
+  color: var(--text-dim);
+  font-weight: 400;
+  font-size: 0.5em;
+  margin-left: var(--space-2);
+  letter-spacing: 0;
+}
+/* zadanie sesji jako czytelna podlinia — nie ściana wersalików makro */
+.dir-task {
+  display: block;
+  margin-top: var(--space-3);
+  max-width: 60ch;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-dim);
+}
+.dir-action {
+  flex: 0 0 auto;
+}
+.dir-btn {
+  text-decoration: none;
+}
+
+/* ── grid 2 kolumny: lewo DayPlan, prawo telemetria ───────────── */
+.home-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+.home-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+/* ── PLAN DNIA ────────────────────────────────────────────────── */
+.dp-empty {
+  color: var(--text-dim);
+  padding: var(--space-3) 0;
+}
+
+.dp-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: var(--grid-line);
+  border: 1px solid var(--grid-line);
+}
+.dp-item {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background: var(--bg-raised);
+}
+.dp-done {
+  opacity: 0.5;
+}
+.dp-done .dp-label {
+  text-decoration: line-through;
+  text-decoration-color: var(--text-faint);
+}
+
+.dp-check {
+  padding: 0;
+  background: none;
+  border: none;
+  display: inline-flex;
+}
+.dp-box {
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--border);
+  background: var(--bg-inset);
+  color: var(--ok);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  line-height: 1;
+}
+.dp-done .dp-box {
+  border-color: var(--ok);
+  background: var(--ok);
+}
+.dp-check:hover .dp-box {
+  border-color: var(--text-dim);
+}
+
+.dp-time {
+  color: var(--text-dim);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.dp-label {
+  color: var(--text);
+}
+
+.dp-queue {
+  margin-top: var(--space-4);
+  border-top: 1px solid var(--grid-line);
+  padding-top: var(--space-3);
+}
+.dp-queue-head {
+  color: var(--text-dim);
+  margin-bottom: var(--space-2);
+}
+.dp-queue-head::before {
+  content: '▸ ';
+  color: var(--accent);
+}
+.dp-queue-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.dp-queue-name {
+  color: var(--text);
+}
+.dp-queue-task,
+.dp-queue-empty {
+  color: var(--text-faint);
+}
+
+/* ── GAUGES (telemetria) ──────────────────────────────────────── */
+.gg {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  background: var(--bg-raised);
+  border: 1px solid var(--grid-line);
+  padding: var(--space-4);
+}
+.gg-bar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.gg-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.gg-label {
+  color: var(--text-dim);
+}
+.gg-val {
+  color: var(--text);
+  font-size: 20px;
+  font-weight: 600;
+}
+.gg-unit {
+  color: var(--text-faint);
+  font-size: 12px;
+  margin-left: 2px;
+}
+.gg-frozen {
+  color: var(--text-dim);
+  font-size: 14px;
+}
+.gg-live {
+  color: var(--text-faint);
+  font-size: 12px;
+}
+.gg-live-on {
+  color: var(--ok);
+}
+
+.gg-seg {
+  display: flex;
+  gap: 2px;
+}
+.gg-cell {
+  flex: 1 1 0;
+  height: 10px;
+  background: var(--bg-inset);
+  border: 1px solid var(--grid-line);
+}
+.gg-on {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.gg-goal {
+  background: var(--ok);
+  border-color: var(--ok);
+}
+
+/* ── ACTIVITY GRID (heatmapa) ─────────────────────────────────── */
+.ag {
+  background: var(--bg-raised);
+  border: 1px solid var(--grid-line);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.ag-grid {
+  display: grid;
+  gap: 2px;
+}
+.ag-cell {
+  width: 100%;
+  aspect-ratio: 1;
+  min-height: 14px;
+  background: var(--bg-inset);
+}
+.ag-l0 {
+  background: var(--bg-inset);
+  border: 1px solid var(--grid-line);
+}
+.ag-l1 {
+  background: color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.ag-l2 {
+  background: color-mix(in srgb, var(--accent) 70%, transparent);
+}
+.ag-l3 {
+  background: var(--ok);
+}
+.ag-future {
+  opacity: 0.25;
+}
+.ag-legend {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--text-faint);
+}
+.ag-legend .ag-cell {
+  width: 12px;
+  height: 12px;
+  min-height: 0;
+  aspect-ratio: auto;
+  flex: 0 0 auto;
+}
+
+/* ── SECTOR LINKS ─────────────────────────────────────────────── */
+.sl {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1px;
+  background: var(--grid-line);
+  border: 1px solid var(--grid-line);
+}
+.sl-tile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  background: var(--bg-raised);
+  border-left: 2px solid transparent;
+  position: relative;
+}
+.sl-tile:hover {
+  background: var(--bg-inset);
+  border-left-color: var(--accent);
+}
+.sl-idx {
+  color: var(--text-faint);
+  font-size: 13px;
+}
+.sl-name {
+  color: var(--text);
+  font-size: 14px;
+}
+.sl-arrow {
+  color: var(--text-dim);
+  align-self: flex-end;
+  margin-top: auto;
+}
+.sl-tile:hover .sl-arrow {
+  color: var(--accent-bright);
+}
+
+/* ── responsywność ────────────────────────────────────────────── */
+@media (max-width: 860px) {
+  .home-grid {
+    grid-template-columns: 1fr;
+  }
+  .sl {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .dir-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

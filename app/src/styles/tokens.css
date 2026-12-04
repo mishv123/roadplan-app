@@ -1,0 +1,43 @@
+/* Craft dark — ciepły dokument, nie konsola. */
+:root {
+  --bg: #161513;
+  --bg-raised: #1c1b18;
+  --bg-inset: #121110;
+
+  --text: #e8e4dc;
+  --text-dim: #9a9488;
+  --text-faint: #6e6a62;
+
+  --accent: #e8e4dc;
+  --accent-bright: #f2eee6;
+  --ok: #9a9488;
+
+  --grid-line: #2e2c28;
+  --border: #3a3832;
+
+  /* Akcenty semantyczne — przygaszone przystanki gradientu DayBar.
+     Kolor niesie znaczenie, nigdy nie jest jedynym jego nośnikiem. */
+  --acc-term: #d8b96b; /* złoto  #f5d76e — definiowany termin */
+  --acc-code: #d69161; /* pomarańcz #fb923c — kod, nazwa funkcji */
+  --acc-warn: #cf87a4; /* róż    #f472b6 — pułapka, „zawodzi gdy" */
+  --acc-key: #a495d4; /* fiolet #a78bfa — myśl kluczowa */
+
+  --font-macro: Georgia, "Palatino Linotype", "Iowan Old Style", serif;
+  --font-sans: "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Segoe UI", system-ui, sans-serif;
+
+  --fs-2xs: 11px;
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-base: 15px;
+  --fs-md: 16px;
+  --fs-lg: 20px;
+  --fs-xl: 22px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 40px;
+}

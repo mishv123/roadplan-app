@@ -1,0 +1,669 @@
+/* Tydzień — planer czasu (Tactical Telemetry) + GRADIENT DNIA (pas światła wschód→zachód
+   i krzywe wschodów/zachodów — port .sky/.daylight-curves z monolitu, spec §5.6). */
+
+.tydzien {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* pasek tygodnia */
+.wk-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+.wk-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.wk-btn {
+  background: var(--bg-raised);
+  border: 1px solid var(--grid-line);
+  color: var(--text-dim);
+  width: 30px;
+  height: 30px;
+  font-size: 16px;
+  line-height: 1;
+}
+.wk-btn:hover {
+  color: var(--text);
+  border-color: var(--text-dim);
+}
+.wk-label {
+  color: var(--text);
+  padding: 0 var(--space-2);
+}
+.wk-sprint {
+  color: var(--text-faint);
+}
+.wk-today {
+  background: none;
+  border: 1px solid var(--grid-line);
+  color: var(--text-dim);
+  margin-left: var(--space-2);
+  padding: 1px var(--space-2);
+}
+.wk-today:hover {
+  color: var(--text);
+}
+.wk-actions {
+  display: flex;
+  gap: var(--space-2);
+}
+.wk-gen {
+  background: var(--bg-inset);
+  border: 1px solid var(--accent);
+  color: var(--accent-bright);
+  padding: var(--space-2) var(--space-3);
+}
+.wk-gen:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
+.wk-clear {
+  background: none;
+  border: 1px solid var(--grid-line);
+  color: var(--text-dim);
+  padding: var(--space-2) var(--space-3);
+}
+.wk-clear:hover {
+  color: var(--text);
+  border-color: var(--text-dim);
+}
+
+/* tacka */
+.tray {
+  background: var(--bg-raised);
+  border: 1px solid var(--grid-line);
+  padding: var(--space-2) var(--space-3);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+.tray-head {
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+.tray-count {
+  color: var(--accent-bright);
+}
+.tray-empty {
+  color: var(--text-faint);
+}
+.tray-list {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+.tray-ev {
+  border: 1px solid var(--grid-line);
+  border-left: 3px solid var(--c, var(--border));
+  color: var(--c, var(--text));
+  background: var(--bg-inset);
+  padding: var(--space-1) var(--space-2);
+  font-size: 13px;
+  cursor: grab;
+}
+
+/* siatka */
+.cal {
+  border: 1px solid var(--grid-line);
+  background: var(--bg-inset);
+  overflow-x: auto;
+}
+.cal-head {
+  display: grid;
+  grid-template-columns: 54px repeat(7, minmax(96px, 1fr));
+  border-bottom: 1px solid var(--grid-line);
+  background: var(--bg-raised);
+  min-width: 740px;
+}
+.cal-dh {
+  padding: var(--space-2);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: center;
+  border-left: 1px solid var(--grid-line);
+}
+.cal-dh-spacer {
+  border-left: none;
+}
+.cal-dh.we .cal-dname {
+  color: var(--accent-bright);
+}
+.cal-dh.today {
+  background: var(--bg-inset);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+.cal-dname {
+  color: var(--text-dim);
+}
+.cal-dh small {
+  color: var(--text-faint);
+  font-size: 12px;
+}
+.astro {
+  font-size: 12px;
+  line-height: 1;
+}
+.rise-t {
+  color: #fbbf24;
+}
+.set-t {
+  color: #f472b6;
+}
+.day-len {
+  font-size: 12px;
+  color: var(--text-faint);
+}
+
+.cal-body {
+  position: relative;
+  display: grid;
+  grid-template-columns: 54px repeat(7, minmax(96px, 1fr));
+  min-width: 740px;
+}
+.timecol {
+  display: flex;
+  flex-direction: column;
+}
+.tlabel {
+  font-size: 12px;
+  color: var(--text-faint);
+  padding: 2px var(--space-1) 0 0;
+  text-align: right;
+  border-top: 1px solid var(--grid-line);
+}
+.daycol {
+  position: relative;
+  border-left: 1px solid var(--grid-line);
+}
+.daycol.today {
+  background: rgba(230, 25, 25, 0.03);
+}
+.hourline {
+  border-top: 1px solid var(--grid-line);
+  opacity: 0.55;
+}
+
+/* ── GRADIENT DNIA: pas światła wschód→zachód (port .sky z monolitu) ── */
+.sky {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    rgba(254, 215, 102, 0.34) 0%,
+    rgba(251, 146, 60, 0.32) 32%,
+    rgba(244, 114, 182, 0.3) 64%,
+    rgba(167, 93, 247, 0.36) 100%
+  );
+  box-shadow:
+    inset 0 0 24px rgba(167, 93, 247, 0.18),
+    inset 0 1px 0 rgba(255, 247, 214, 0.35);
+}
+
+/* krzywe wschodów/zachodów przez tydzień */
+.daylight-curves {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 54px;
+  right: 0;
+  z-index: 4;
+  pointer-events: none;
+  overflow: visible;
+  width: calc(100% - 54px);
+  height: 100%;
+}
+.daylight-curves path {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+.riseCurve {
+  stroke: #fcd34d;
+  stroke-width: 1.8;
+  filter: drop-shadow(0 0 3px rgba(251, 191, 36, 0.9));
+}
+.setCurve {
+  stroke: #e879f9;
+  stroke-width: 1.8;
+  filter: drop-shadow(0 0 3px rgba(167, 93, 247, 0.9));
+}
+
+/* linia teraz */
+.nowline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  border-top: 2px solid var(--accent-bright);
+  z-index: 5;
+  pointer-events: none;
+  box-shadow: 0 0 6px rgba(255, 42, 42, 0.6);
+}
+
+/* bloki eventów */
+.ev {
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  padding: 3px 7px;
+  font-size: 12px;
+  font-weight: 600;
+  overflow: hidden;
+  cursor: pointer;
+  z-index: 2;
+  border-left: 3px solid var(--c, var(--border));
+  background:
+    linear-gradient(rgba(6, 6, 6, 0.72), rgba(6, 6, 6, 0.72)),
+    var(--c, var(--bg-raised));
+  color: var(--c, var(--text));
+}
+.ev:hover {
+  z-index: 3;
+  filter: brightness(1.25);
+}
+.ev.sug {
+  opacity: 0.85;
+}
+.ev.done {
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+.ev.work {
+  color: var(--text-dim);
+  cursor: default;
+}
+.ev-lbl {
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ev-inline {
+  display: inline;
+  white-space: normal;
+}
+.ev-time {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+/* ── panel tygodnia (sprint + dni pracy + statystyki) ── */
+.wpanel {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: var(--grid-line);
+  border: 1px solid var(--grid-line);
+}
+.wpanel-banner,
+.wpanel-work,
+.wpanel-stats {
+  background: var(--bg-raised);
+  padding: var(--space-3);
+}
+.wpanel-banner {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+.wpanel-sprint {
+  color: var(--text);
+}
+.wpanel-phase {
+  color: var(--accent);
+}
+.wpanel-active {
+  color: var(--text-faint);
+}
+.wpanel-earn {
+  margin-left: auto;
+  color: var(--text-dim);
+}
+.wpanel-earn b {
+  color: var(--ok);
+}
+.wpanel-work {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--space-1);
+}
+.wpanel-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  background: var(--bg-inset);
+  border: 1px solid var(--grid-line);
+  border-top: 2px solid transparent;
+  color: var(--text-dim);
+  padding: var(--space-2) var(--space-1);
+}
+.wpanel-day.work {
+  border-top-color: var(--accent);
+  color: var(--text);
+}
+.wpanel-day.free small {
+  color: var(--text-faint);
+}
+.wpanel-day:hover {
+  background: var(--bg-raised);
+  color: var(--text);
+}
+.wpanel-day small {
+  font-size: 12px;
+}
+.wpanel-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--space-2);
+}
+.wstat {
+  border-left: 3px solid var(--c, var(--border));
+  background: var(--bg-inset);
+  padding: var(--space-2);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.wstat-later {
+  opacity: 0.5;
+  border-left-color: var(--border);
+}
+.wstat-name {
+  color: var(--text);
+}
+.wstat-phase,
+.wstat-when {
+  color: var(--text-faint);
+  font-size: 12px;
+}
+.wstat-val {
+  color: var(--text);
+  font-size: 15px;
+}
+.wstat-val small {
+  color: var(--text-faint);
+  font-size: 12px;
+}
+.wstat-bar {
+  height: 4px;
+  background: var(--bg);
+  overflow: hidden;
+}
+.wstat-bar span {
+  display: block;
+  height: 100%;
+  background: var(--c, var(--accent));
+}
+
+/* ── modale (event + praca) ── */
+.wmodal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+}
+.wmodal {
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
+  padding: var(--space-4);
+  width: 100%;
+  max-width: 460px;
+  max-height: 90vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
+}
+.wmodal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.wmodal-title {
+  color: var(--accent-bright);
+}
+.wmodal-close {
+  background: none;
+  border: 1px solid var(--grid-line);
+  color: var(--text-dim);
+  width: 26px;
+  height: 26px;
+}
+.wmodal-close:hover {
+  color: var(--text);
+  border-color: var(--text-dim);
+}
+.wmodal-hint {
+  color: var(--text-faint);
+  border-left: 2px solid var(--accent);
+  padding-left: var(--space-2);
+}
+.wmodal-cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+.wmodal-cat {
+  background: var(--bg-inset);
+  border: 1px solid var(--grid-line);
+  border-left: 3px solid var(--c, var(--border));
+  color: var(--text-dim);
+  padding: var(--space-1) var(--space-2);
+}
+.wmodal-cat.on {
+  color: var(--text);
+  background: var(--bg);
+  border-color: var(--c, var(--accent));
+}
+.wmodal-row {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+.wmodal-field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: var(--text-dim);
+  flex: 1 1 100px;
+}
+.wmodal-field input,
+.wmodal-field select {
+  background: var(--bg-inset);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  padding: var(--space-1) var(--space-2);
+}
+.wmodal-field input:focus,
+.wmodal-field select:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+.wmodal-err {
+  color: var(--accent-bright);
+}
+.wmodal-actions {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+.wmodal-actions button {
+  border: 1px solid var(--grid-line);
+  background: var(--bg-inset);
+  color: var(--text-dim);
+  padding: var(--space-2) var(--space-3);
+}
+.wmodal-actions button:hover {
+  color: var(--text);
+  border-color: var(--text-dim);
+}
+.wmodal-save,
+.wmodal-actions .wmodal-save {
+  border-color: var(--accent);
+  color: var(--accent-bright);
+}
+.wmodal-save:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
+.wmodal-done,
+.wmodal-free {
+  border-color: var(--ok) !important;
+  color: var(--ok) !important;
+}
+.wmodal-del {
+  margin-left: auto;
+}
+.wmodal-del:hover {
+  border-color: var(--accent) !important;
+  color: var(--accent-bright) !important;
+}
+
+/* ── sched editor ── */
+.wk-sched {
+  background: none;
+  border: 1px solid var(--grid-line);
+  color: var(--text-dim);
+  padding: var(--space-2) var(--space-3);
+}
+.wk-sched:hover {
+  color: var(--text);
+  border-color: var(--text-dim);
+}
+.wmodal-wide {
+  max-width: 540px;
+}
+.sched-typerow {
+  display: flex;
+  gap: var(--space-1);
+}
+.sched-type {
+  flex: 1;
+  background: var(--bg-inset);
+  border: 1px solid var(--grid-line);
+  color: var(--text-dim);
+  padding: var(--space-2);
+}
+.sched-type.on {
+  color: var(--text);
+  border-color: var(--accent);
+  background: var(--bg);
+}
+.sched-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.sched-field > .t-label {
+  color: var(--text-dim);
+}
+.sched-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+.sched-tgl {
+  background: var(--bg-inset);
+  border: 1px solid var(--grid-line);
+  color: var(--text-faint);
+  padding: var(--space-1) var(--space-2);
+}
+.sched-tgl.on {
+  color: var(--text);
+  border-color: var(--accent);
+  background: var(--bg);
+}
+.sched-day {
+  min-width: 42px;
+}
+.sched-empty {
+  color: var(--text-faint);
+}
+.sched-wins {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.sched-win {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  border: 1px solid var(--grid-line);
+  border-left: 3px solid var(--accent);
+  padding: 2px var(--space-2);
+  color: var(--text);
+}
+.sched-win button,
+.sched-slot button {
+  background: none;
+  border: none;
+  color: var(--text-faint);
+  padding: 0 2px;
+}
+.sched-win button:hover,
+.sched-slot button:hover {
+  color: var(--accent-bright);
+}
+.sched-winadd,
+.sched-slot {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+.sched-winadd input,
+.sched-slot input,
+.sched-slot select {
+  background: var(--bg-inset);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  padding: var(--space-1) var(--space-2);
+}
+.sched-winadd button,
+.sched-addslot {
+  background: var(--bg-inset);
+  border: 1px solid var(--grid-line);
+  color: var(--text-dim);
+  padding: var(--space-1) var(--space-3);
+}
+.sched-winadd button:hover,
+.sched-addslot:hover {
+  color: var(--text);
+  border-color: var(--text-dim);
+}
+.sched-reset {
+  border: 1px solid var(--grid-line);
+  background: var(--bg-inset);
+  color: var(--text-dim);
+  padding: var(--space-2) var(--space-3);
+}
+.sched-reset:hover {
+  color: var(--accent-bright);
+  border-color: var(--accent);
+}

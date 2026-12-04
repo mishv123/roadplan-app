@@ -1,0 +1,1137 @@
+/* Kompendium — wykład na pełnym panelu.
+   Blok sam decyduje o szerokości: proza wąsko, tabele i karty na całą dostępną.
+   Kolor wyłącznie z tokenów --acc-*; żadnej wartości barwy w tym pliku. */
+
+.komp {
+  display: block;
+  height: 100%;
+  overflow: auto;
+  padding: 28px 48px 64px;
+}
+
+/* Książka kart — panel nie scrolluje wykładu. Karta może mieć własny overflow (ELI5). */
+.komp-book {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 18px 32px 12px;
+  min-height: 0;
+}
+
+.komp-rozdzialy {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0 0 16px;
+  padding: 0 0 12px;
+  border-bottom: 1px solid var(--grid-line);
+}
+
+.komp-roz {
+  font-family: var(--font-macro);
+  font-size: var(--fs-md);
+  font-style: italic;
+  color: var(--text-faint);
+  background: none;
+  border: 0;
+  padding: 0;
+  border-bottom: 1px solid transparent;
+  cursor: pointer;
+}
+
+.komp-roz.active {
+  color: var(--text);
+  border-bottom-color: var(--acc-key);
+}
+
+.komp-stage {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.komp-pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0 4px;
+  flex-shrink: 0;
+}
+
+.komp-karta {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  max-width: 40em;
+}
+
+.komp-karta-eli5 {
+  max-width: none;
+}
+
+.komp-karta-haslo {
+  font-family: var(--font-macro);
+  font-size: clamp(22px, 2.4vw, 32px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--acc-term);
+  margin: 0 0 12px;
+}
+
+.komp-karta-hook {
+  font-family: var(--font-macro);
+  font-size: 18px;
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--acc-key);
+  margin: 0 0 16px;
+}
+
+.komp-karta-hint {
+  font-family: var(--font-macro);
+  font-size: var(--fs-sm);
+  font-style: italic;
+  color: var(--text-faint);
+  margin: 0;
+}
+
+.komp-karta-code {
+  font-family: var(--font-mono);
+  font-size: var(--fs-md);
+  color: var(--acc-code);
+  background: var(--bg-inset);
+  border: 1px solid var(--grid-line);
+  padding: 12px 14px;
+  margin: 0 0 14px;
+  white-space: pre-wrap;
+}
+
+.komp-karta-mech {
+  font-family: var(--font-macro);
+  font-size: 17px;
+  line-height: 1.5;
+  margin: 0 0 14px;
+}
+
+.komp-karta-do,
+.komp-karta-dont {
+  font-family: var(--font-macro);
+  font-size: 16px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  margin: 0 0 10px;
+}
+
+.komp-karta-dont {
+  color: var(--acc-warn);
+}
+
+.komp-karta-k {
+  font-style: italic;
+  color: var(--text-faint);
+  margin-right: 8px;
+}
+
+.komp-karta-akcje {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.komp-mapa {
+  overflow: auto;
+  min-height: 0;
+}
+
+.komp-tree {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.komp-tree ul {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 18px;
+  border-left: 1px solid var(--grid-line);
+}
+
+.komp-tree-node {
+  font-family: var(--font-macro);
+  font-size: 17px;
+  font-style: italic;
+  color: var(--text);
+  background: none;
+  border: 0;
+  padding: 4px 0;
+  cursor: pointer;
+  text-align: left;
+}
+
+.komp-tree-root > .komp-tree-node,
+.komp-tree-root > .komp-tree-node-static {
+  color: var(--acc-key);
+}
+
+.komp-tree-node-static {
+  cursor: default;
+  color: var(--text-dim);
+}
+
+.komp-mapa-empty {
+  font-family: var(--font-macro);
+  font-style: italic;
+  color: var(--text-faint);
+}
+
+.komp-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 0 0 34px;
+  padding: 0 0 18px;
+  border-bottom: 1px solid var(--grid-line);
+}
+
+.komp-kicker {
+  font-family: var(--font-macro);
+  font-size: var(--fs-md);
+  font-style: italic;
+  color: var(--text-faint);
+  margin: 0 0 4px;
+}
+
+.komp-title {
+  font-family: var(--font-macro);
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+
+.komp-back,
+.komp-enter {
+  font-family: var(--font-macro);
+  font-size: var(--fs-md);
+  font-style: italic;
+  color: var(--text-dim);
+  background: none;
+  border: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+
+.komp-back:hover,
+.komp-back:focus-visible,
+.komp-enter:hover,
+.komp-enter:focus-visible {
+  color: var(--text);
+  border-bottom-color: var(--text-dim);
+  outline: none;
+}
+
+/* Zajawka nad listą węzłów */
+.komp-wstep {
+  max-width: 46em;
+  margin: 0 0 30px;
+  padding: 0 0 22px;
+  border-bottom: 1px solid var(--grid-line);
+}
+
+.komp-part {
+  margin: 0 0 52px;
+}
+
+.komp-prose,
+.komp-wstep .komp-lead {
+  max-width: 46em;
+}
+
+.komp-lead {
+  font-family: var(--font-macro);
+  font-size: 19px;
+  line-height: 1.5;
+  color: var(--text);
+  margin: 0 0 14px;
+}
+
+.komp-lead-key {
+  color: var(--acc-key);
+}
+
+.komp-not {
+  font-family: var(--font-macro);
+  font-size: 17px;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--text-dim);
+  margin: 0;
+}
+
+.komp-h {
+  font-family: var(--font-macro);
+  font-size: var(--fs-md);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--text-faint);
+  margin: 0 0 6px;
+}
+
+.komp-sub {
+  font-family: var(--font-macro);
+  font-size: var(--fs-md);
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--text-faint);
+  max-width: 46em;
+  margin: 0 0 20px;
+}
+
+/* --- Słownik: karty, termin w kolorze definicji --- */
+.komp-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1px;
+  background: var(--grid-line);
+  border: 1px solid var(--grid-line);
+}
+
+.komp-card {
+  background: var(--bg);
+  padding: 18px 20px 20px;
+}
+
+.komp-term {
+  font-family: var(--font-macro);
+  font-size: 17px;
+  color: var(--acc-term);
+  margin: 0 0 6px;
+}
+
+.komp-def {
+  font-family: var(--font-macro);
+  font-size: var(--fs-md);
+  line-height: 1.45;
+  color: var(--text-dim);
+  margin: 0 0 10px;
+}
+
+.komp-hook {
+  font-family: var(--font-macro);
+  font-size: var(--fs-sm);
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--text-faint);
+  margin: 0;
+  padding: 8px 0 0;
+  border-top: 1px solid var(--grid-line);
+}
+
+/* --- Tabele --- */
+.komp-scroll {
+  overflow-x: auto;
+}
+
+.komp-table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 640px;
+}
+
+.komp-table th,
+.komp-table td {
+  border: 1px solid var(--grid-line);
+  padding: 11px 14px;
+  text-align: left;
+  vertical-align: top;
+  font-family: var(--font-macro);
+  font-size: var(--fs-md);
+  line-height: 1.45;
+  color: var(--text-dim);
+}
+
+.komp-table thead th {
+  background: var(--bg-inset);
+  font-size: var(--fs-xs);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-faint);
+}
+
+.komp-table tbody th {
+  color: var(--text);
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.komp-code {
+  font-family: Consolas, "Cascadia Mono", monospace;
+  font-size: var(--fs-sm);
+  color: var(--acc-code);
+  white-space: pre;
+}
+
+.komp-table-traps tbody th {
+  white-space: normal;
+  color: var(--text-dim);
+  font-style: italic;
+  width: 26%;
+}
+
+/* Specyficzność musi pokonać `.komp-table td`, inaczej kolumna wraca do szarości. */
+.komp-table .komp-trap-real {
+  color: var(--acc-warn);
+  width: 30%;
+}
+
+/* --- Schematy myślenia --- */
+.komp-schema {
+  margin: 0 0 30px;
+}
+
+.komp-schema-name {
+  font-family: var(--font-macro);
+  font-size: 18px;
+  color: var(--text);
+  margin: 0 0 12px;
+}
+
+.komp-steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1px;
+  margin: 0 0 12px;
+  padding: 0;
+  background: var(--grid-line);
+  border: 1px solid var(--grid-line);
+}
+
+.komp-steps li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  background: var(--bg);
+  padding: 14px 16px 16px;
+}
+
+.komp-step-n {
+  font-family: var(--font-macro);
+  font-size: 20px;
+  font-style: italic;
+  color: var(--text-faint);
+  flex: none;
+}
+
+.komp-step-t {
+  font-family: var(--font-macro);
+  font-size: var(--fs-md);
+  line-height: 1.45;
+  color: var(--text-dim);
+}
+
+.komp-fails {
+  font-family: var(--font-macro);
+  font-size: var(--fs-md);
+  line-height: 1.45;
+  color: var(--text-faint);
+  max-width: 52em;
+  margin: 0;
+}
+
+.komp-fails-l {
+  font-style: italic;
+  color: var(--acc-warn);
+}
+
+/* --- Pytania --- */
+.komp-qs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 1px;
+  background: var(--grid-line);
+  border: 1px solid var(--grid-line);
+}
+
+.komp-q {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  padding: 20px 22px 18px;
+}
+
+.komp-q-text {
+  font-family: var(--font-macro);
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--text);
+  margin: 0 0 12px;
+}
+
+.komp-q-hint,
+.komp-q-a {
+  font-family: var(--font-macro);
+  font-size: var(--fs-md);
+  line-height: 1.5;
+  margin: 0 0 14px;
+  animation: komp-reveal 0.16s ease-out;
+}
+
+.komp-q-hint {
+  font-style: italic;
+  color: var(--text-faint);
+}
+
+.komp-q-a {
+  color: var(--text-dim);
+}
+
+.komp-q-actions {
+  display: flex;
+  gap: 18px;
+  margin-top: auto;
+}
+
+.komp-q-btn {
+  font-family: var(--font-macro);
+  font-size: var(--fs-md);
+  font-style: italic;
+  color: var(--text-dim);
+  background: none;
+  border: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+
+.komp-q-btn:hover:not(:disabled),
+.komp-q-btn:focus-visible:not(:disabled) {
+  color: var(--text);
+  border-bottom-color: var(--text-dim);
+  outline: none;
+}
+
+.komp-q-btn:disabled {
+  color: var(--text-faint);
+  border-bottom-color: transparent;
+  cursor: default;
+}
+
+@keyframes komp-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* --- ELI5 --- */
+.komp-eli5-title {
+  font-family: var(--font-macro);
+  font-size: 18px;
+  color: var(--text);
+  margin: 0 0 6px;
+}
+
+.ali {
+  border: 1px solid var(--grid-line);
+  padding: 22px 24px 20px;
+  max-width: 62em;
+}
+
+.ali-svg {
+  display: block;
+  width: 100%;
+  max-width: 460px;
+  height: auto;
+  color: var(--text-dim);
+  margin: 0 0 18px;
+}
+
+.ali-cell {
+  fill: none;
+  stroke: var(--acc-code);
+  stroke-width: 1;
+}
+
+.ali-val {
+  fill: var(--acc-code);
+  font-family: Consolas, "Cascadia Mono", monospace;
+  font-size: 14px;
+  text-anchor: middle;
+}
+
+.ali-name {
+  fill: var(--acc-term);
+  font-family: Consolas, "Cascadia Mono", monospace;
+  font-size: 17px;
+}
+
+.ali-arrow {
+  stroke: currentColor;
+  stroke-width: 1.2;
+}
+
+.ali-arrow-tip {
+  fill: currentColor;
+}
+
+.ali-note {
+  fill: var(--text-faint);
+  font-family: var(--font-macro);
+  font-size: 13px;
+  font-style: italic;
+}
+
+.ali-note-block {
+  font-family: var(--font-mono);
+  font-size: var(--fs-md);
+  color: var(--acc-code);
+  margin: 0 0 10px;
+}
+
+.ali-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin: 0 0 16px;
+}
+
+.ali-log {
+  font-family: Consolas, "Cascadia Mono", monospace;
+  font-size: var(--fs-sm);
+  line-height: 1.55;
+  color: var(--text-faint);
+  background: var(--bg-inset);
+  border: 1px solid var(--grid-line);
+  padding: 12px 14px;
+  margin: 0 0 14px;
+  max-height: 140px;
+  overflow: auto;
+}
+
+.ali-verdict {
+  font-family: var(--font-macro);
+  font-size: var(--fs-md);
+  line-height: 1.45;
+  color: var(--acc-key);
+  margin: 0;
+}
+
+.komp-edge {
+  font-family: var(--font-macro);
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--text-dim);
+  margin: 0;
+}
+
+.komp-artykul {
+  display: grid;
+  grid-template-columns: minmax(0, 56em) minmax(16em, 1fr);
+  gap: 28px 36px;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  width: 100%;
+  align-content: start;
+}
+
+.komp-artykul-lead {
+  font-family: var(--font-macro);
+  font-size: 18px;
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--acc-key);
+  margin: 0 0 16px;
+}
+
+.komp-artykul-dlaczego {
+  font-family: var(--font-macro);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text-dim);
+  margin: 0 0 14px;
+}
+
+.komp-artykul-pytanie {
+  font-family: var(--font-macro);
+  font-size: 17px;
+  line-height: 1.45;
+  margin: 18px 0 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--grid-line);
+}
+
+.komp-artykul-wynik {
+  font-family: var(--font-mono);
+  font-size: var(--fs-md);
+  color: var(--acc-code);
+  background: var(--bg-inset);
+  border: 1px solid var(--grid-line);
+  padding: 12px 14px;
+  margin: 0 0 14px;
+  white-space: pre-wrap;
+}
+
+.komp-artykul-bieg {
+  font-family: var(--font-macro);
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--text-dim);
+  margin: 0;
+}
+
+.komp-tiery {
+  overflow: auto;
+  min-height: 0;
+}
+
+.komp-tier {
+  margin: 0 0 18px;
+}
+
+.komp-tier-label {
+  font-family: var(--font-macro);
+  font-size: var(--fs-md);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--acc-key);
+  margin: 0 0 8px;
+}
+
+.komp-tier-kafle {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 8px;
+}
+
+.komp-tier-kafelek {
+  font-family: var(--font-macro);
+  font-size: 16px;
+  font-style: italic;
+  color: var(--acc-term);
+  background: var(--bg-inset);
+  border: 1px solid var(--grid-line);
+  padding: 10px 12px;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+
+.komp-tier-kafelek:hover {
+  border-color: var(--acc-term);
+}
+
+@media (max-width: 1200px) {
+  .komp-artykul {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .komp {
+    padding: 24px 24px 48px;
+  }
+}
+
+/* --- Ślad źródła: dyskretny, ale zawsze obecny przy twierdzeniu --- */
+.komp-slad {
+  display: inline-block;
+  margin: 8px 0 0;
+  font-family: Consolas, "Cascadia Mono", monospace;
+  font-size: var(--fs-2xs);
+  letter-spacing: 0.04em;
+  color: var(--text-faint);
+  border-bottom: 1px dotted var(--border);
+  cursor: help;
+}
+
+.komp-table .komp-slad {
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* --- Sekcja „Skąd to wiadomo" --- */
+.komp-zrodla {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  counter-reset: none;
+}
+
+.komp-zrodla li {
+  display: grid;
+  grid-template-columns: 72px 1fr auto;
+  gap: 0 16px;
+  align-items: baseline;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--grid-line);
+}
+
+.komp-zrodlo-id {
+  font-family: Consolas, "Cascadia Mono", monospace;
+  font-size: var(--fs-2xs);
+  color: var(--text-faint);
+}
+
+.komp-zrodlo-link {
+  font-family: var(--font-macro);
+  font-size: var(--fs-md);
+  color: var(--text-dim);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+
+.komp-zrodlo-link:hover,
+.komp-zrodlo-link:focus-visible {
+  color: var(--text);
+  border-bottom-color: var(--text-dim);
+  outline: none;
+}
+
+.komp-zrodlo-meta {
+  font-family: var(--font-macro);
+  font-size: var(--fs-2xs);
+  font-style: italic;
+  color: var(--text-faint);
+  white-space: nowrap;
+}
+
+.komp-zrodla-stopka {
+  font-family: var(--font-macro);
+  font-size: var(--fs-sm);
+  font-style: italic;
+  color: var(--text-faint);
+  margin: 0;
+}
+
+.komp-zrodla-stopka code {
+  font-family: Consolas, "Cascadia Mono", monospace;
+  font-style: normal;
+}
+
+/* --- Wspólny przełącznik wizualizacji --- */
+.join-btn {
+  font-family: Consolas, "Cascadia Mono", monospace;
+  font-size: var(--fs-sm);
+  letter-spacing: 0.04em;
+  color: var(--text-faint);
+  background: none;
+  border: 1px solid var(--grid-line);
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+
+.join-btn:hover,
+.join-btn:focus-visible {
+  color: var(--text-dim);
+  border-color: var(--border);
+  outline: none;
+}
+
+.join-btn.active {
+  color: var(--acc-key);
+  border-color: var(--acc-key);
+}
+
+/* --- Złączenia --- */
+.join {
+  border: 1px solid var(--grid-line);
+  padding: 22px 24px 20px;
+}
+
+.join-zrodla {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  margin: 0 0 20px;
+}
+
+.join-tab-nazwa {
+  font-family: Consolas, "Cascadia Mono", monospace;
+  font-size: var(--fs-sm);
+  color: var(--acc-term);
+  margin: 0 0 6px;
+}
+
+.join-mini {
+  min-width: 0;
+  width: auto;
+}
+
+.join-mini th,
+.join-mini td {
+  padding: 6px 12px;
+  font-size: var(--fs-sm);
+}
+
+.join-przelacznik {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+
+.join-kod {
+  font-family: Consolas, "Cascadia Mono", monospace;
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  color: var(--acc-code);
+  background: var(--bg-inset);
+  border: 1px solid var(--grid-line);
+  padding: 10px 12px;
+  margin: 0 0 16px;
+}
+
+.join-wynik {
+  min-width: 420px;
+}
+
+.komp-table .join-null {
+  color: var(--acc-warn);
+  font-family: Consolas, "Cascadia Mono", monospace;
+  font-size: var(--fs-sm);
+}
+
+.komp-table.join-wynik tr[data-skad='tylko-lewa'] th,
+.komp-table.join-wynik tr[data-skad='tylko-prawa'] th {
+  color: var(--text-faint);
+}
+
+.join-opis,
+.join-uwaga {
+  font-family: var(--font-macro);
+  font-size: var(--fs-md);
+  line-height: 1.45;
+  margin: 14px 0 0;
+  max-width: 46em;
+}
+
+.join-opis {
+  color: var(--acc-key);
+}
+
+.join-uwaga {
+  color: var(--text-faint);
+}
+
+/* --- Odwzorowania --- */
+.crs {
+  border: 1px solid var(--grid-line);
+  padding: 22px 24px 20px;
+}
+
+.crs-przelacznik,
+.crs-odcinki {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+
+.crs-plansza {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  align-items: flex-start;
+  margin: 0 0 18px;
+}
+
+.crs-svg {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  border: 1px solid var(--grid-line);
+  background: var(--bg-inset);
+}
+
+.crs-linia {
+  stroke: var(--text-faint);
+  stroke-width: 0.5;
+  opacity: 0.5;
+}
+
+.crs-odc line {
+  stroke: var(--text-dim);
+  stroke-width: 1;
+  opacity: 0.4;
+}
+
+.crs-odc circle {
+  fill: var(--text-dim);
+  opacity: 0.4;
+}
+
+.crs-odc.active line {
+  stroke: var(--acc-key);
+  stroke-width: 1.8;
+  opacity: 1;
+}
+
+.crs-odc.active circle {
+  fill: var(--acc-key);
+  opacity: 1;
+}
+
+.crs-meta {
+  margin: 0;
+  min-width: 200px;
+}
+
+.crs-meta dt {
+  font-family: var(--font-macro);
+  font-size: var(--fs-2xs);
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-faint);
+  margin: 0 0 2px;
+}
+
+.crs-meta dd {
+  font-family: var(--font-macro);
+  font-size: var(--fs-md);
+  color: var(--text-dim);
+  margin: 0 0 12px;
+}
+
+.crs-jedn {
+  color: var(--acc-term);
+}
+
+.crs-pomiar {
+  min-width: 420px;
+}
+
+.crs-pomiar tr.is-active th {
+  color: var(--acc-key);
+}
+
+/* Selektor musi pokonać `.komp-table td`, inaczej obie kolumny wracają do szarości —
+   a to właśnie kontrast tych dwóch kolorów niesie całą lekcję. */
+.komp-table .crs-stopnie {
+  font-family: Consolas, "Cascadia Mono", monospace;
+  color: var(--acc-warn);
+}
+
+.komp-table .crs-metry {
+  font-family: Consolas, "Cascadia Mono", monospace;
+  color: var(--acc-term);
+}
+
+.crs-werdykt,
+.crs-uwaga {
+  font-family: var(--font-macro);
+  font-size: var(--fs-md);
+  line-height: 1.45;
+  margin: 14px 0 0;
+  max-width: 46em;
+}
+
+.crs-werdykt {
+  color: var(--acc-key);
+}
+
+.crs-uwaga {
+  color: var(--text-faint);
+}
+
+@media (max-width: 900px) {
+  .komp-zrodla li {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
+
+/* --- Karta prozy: pointa stoi odkryta, nie chowa się za gestem --- */
+.komp-karta-tekst {
+  font-family: var(--font-macro);
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--text-dim);
+  max-width: 42em;
+  margin: 0 0 14px;
+}
+
+.komp-karta-proza .komp-karta-tekst {
+  color: var(--text);
+}
+
+/* --- Karta o samym czytniku --- */
+.komp-meta-lista {
+  margin: 0 0 16px;
+  max-width: 42em;
+}
+
+.komp-meta-lista dt {
+  font-family: var(--font-macro);
+  font-size: var(--fs-md);
+  color: var(--acc-term);
+  margin: 0 0 3px;
+}
+
+.komp-meta-lista dd {
+  font-family: var(--font-macro);
+  font-size: var(--fs-md);
+  line-height: 1.45;
+  color: var(--text-dim);
+  margin: 0 0 14px;
+}
+
+.komp-karta-domkniecie {
+  font-family: var(--font-macro);
+  font-size: var(--fs-md);
+  line-height: 1.45;
+  font-style: italic;
+  color: var(--acc-key);
+  max-width: 42em;
+  margin: 0;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--grid-line);
+}
+
+/* --- Guardrail: koniec talii jest widoczny, nie domyślny --- */
+.komp-koniec {
+  font-family: var(--font-macro);
+  font-size: var(--fs-sm);
+  font-style: italic;
+  color: var(--text-faint);
+  margin-left: 8px;
+}
+
+/* --- Uczciwość mapy: co ma źródło, a co jest układem autorskim --- */
+.komp-mapa-nota {
+  font-family: var(--font-macro);
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+  font-style: italic;
+  color: var(--text-faint);
+  max-width: 42em;
+  margin: 18px 0 0;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--grid-line);
+}
+
+/* Rozdział źródeł ma własny scroll — talia go nie ma i mieć nie powinna. */
+.komp-stage .komp-part {
+  margin: 0;
+}

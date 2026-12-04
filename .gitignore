@@ -1,0 +1,41 @@
+# kopie zapasowe pliku aplikacji
+*.backup-*.html
+
+# zrzuty stanu / dane z localStorage (mogą zawierać dane osobiste)
+localStorage-backup-*.txt
+
+# lokalne narzędzia agenta — poza publicznym repozytorium
+.claude/
+
+# zależności: node_modules jest ignorowany. app/package-lock.json ma zostać w repozytorium.
+node_modules/
+
+# makiety wizualnego companiona brainstormingu (lokalne, efemeryczne)
+.superpowers/
+
+# raporty audytu link-rot (tools/extract-links.mjs --check) — lokalne/efemeryczne
+MAP-AUDIT-*.md
+
+# graphify — graf wiedzy repo, regenerowalny; .graphify_root/.graphify_python są
+# per-urządzenie (absolutne ścieżki) i psują się przy commitowaniu między maszynami
+graphify-out/
+
+# lokalne środowisko i sekrety
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# lokalne bazy danych
+*.sqlite
+*.db
+
+# wyniki testów i cache narzędzi
+coverage/
+.vite/
+*.log
+
+# pliki systemowe
+.DS_Store
+Thumbs.db

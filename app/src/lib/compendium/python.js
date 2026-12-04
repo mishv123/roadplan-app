@@ -1,0 +1,636 @@
+// Kompendium — Python. Ściąga: terminy / składnia / praktyka.
+// Twierdzenia o świecie niosą `zrodla`. `jednymZdaniem`, `dlaczegoTak`, `pytanie` — autorskie.
+
+export const PYTHON = {
+  lead:
+    'Python to sposób powiedzenia komputerowi: zrób to samo tysiąc razy i nie pomyl się ani razu. Dokumentacja opisuje go jako język interpretowany o dynamicznej semantyce — praktycznie znaczy to, że nie ma kroku kompilacji, więc pętla „popraw i uruchom" trwa sekundy, nie minuty.',
+  leadZrodla: ['E-01', 'E-02'],
+
+  terminy: [
+    {
+      id: 'zmienna',
+      haslo: 'zmienna',
+      jednymZdaniem: 'Imię przyklejone do rzeczy, nie pudełko w którym rzecz leży.',
+      rozwiniecie:
+        'Przypisanie nie kopiuje wartości. Tworzy drugą etykietę wskazującą to samo. Dlatego `b = a` przy liście nie daje dwóch list — obie nazwy widzą jedną rzecz.',
+      skladnia: 'b = a',
+      przyklad: {
+        kod: 'a = [1, 2]\nb = a\nb.append(3)\nprint(a)',
+        wynik: '[1, 2, 3]',
+        coSieDzieje: '`append` przez `b` widać pod `a`, bo to jedna lista i dwa imiona.',
+      },
+      dlaczegoTak:
+        'Python nie chowa wartości w nazwanych szufladach. Nazwa jest karteczką. Słowo „zmienna" myli, jeśli myślisz o pudełku.',
+      pulapka: 'Przy liczbie różnicy nie widać, bo liczby nie da się zmienić w miejscu. Widać ją przy liście.',
+      pytanie: 'Piszesz b = a, gdzie a jest listą. Dopisujesz element przez a. Co zobaczysz pod b?',
+      fiszka: true,
+      zrodla: ['E-19', 'E-20', 'E-21'],
+    },
+    {
+      id: 'typ',
+      haslo: 'typ',
+      jednymZdaniem: 'Rodzaj wartości. Python sprawdza go przy użyciu, nie przy zapisie nazwy.',
+      rozwiniecie:
+        'Tekst „5" i liczba 5 wyglądają na ekranie tak samo, a zachowują się inaczej: jeden się skleja, drugi się dodaje. Wszystko w Pythonie jest obiektem i każdy obiekt ma rodzaj.',
+      skladnia: 'type(x)',
+      przyklad: {
+        kod: 'print(type(5))\nprint(type("5"))\nprint("5" + "1")',
+        wynik: "<class 'int'>\n<class 'str'>\n51",
+        coSieDzieje: 'Liczba i napis to dwa różne obiekty. Operator `+` znaczy co innego dla każdego.',
+      },
+      dlaczegoTak: 'Bez osobnego kroku kompilacji nie ma momentu „sprawdź wszystkie nazwy". Kontrola przychodzi, gdy linia się wykonuje.',
+      pytanie: 'Sumujesz kolumnę i zamiast liczby dostajesz sklejony tekst. Co Python ci powiedział o rodzaju tej kolumny?',
+      zrodla: ['E-01', 'E-05', 'E-40'],
+    },
+    {
+      id: 'mutowalnosc',
+      haslo: 'mutowalność',
+      jednymZdaniem: 'Jedne rzeczy wolno zmienić w miejscu, innych nie. Na tej różnicy wisi połowa późniejszych pułapek.',
+      rozwiniecie:
+        'Lista i słownik zmieniają się pod tą samą etykietą. Liczba, napis i krotka mają wartość stałą — „zmiana" zawsze robi nowy obiekt. Krotka jest sztywna jako pojemnik; jeśli w środku leży lista, tamtą listę nadal wolno zmienić.',
+      skladnia: 'lista.append(x)   # w miejscu\nnowy = napis + "a"  # nowy obiekt',
+      przyklad: {
+        kod: 'a = [1]\nb = a\na.append(2)\nprint(b)\ns = "ab"\ns = s + "c"\nprint(s)',
+        wynik: '[1, 2]\nabc',
+        coSieDzieje: 'Lista zmieniła się pod obiema nazwami. Napis nie — `+` zbudował nowy.',
+      },
+      dlaczegoTak: 'Stały rozmiar i stała wartość dają tanie porównanie i bezpieczne klucze. Lista tego nie obiecuje, więc nie nadaje się na klucz słownika.',
+      pulapka: '`t[0] = 8` na krotce rzuci błąd. `t[0].append(8)` przejdzie, jeśli `t[0]` jest listą.',
+      pytanie: 'Krotka jest „nie do zmiany". Czy to znaczy, że nic w niej nie może się zmienić?',
+      zrodla: ['E-06', 'E-66', 'E-67'],
+    },
+    {
+      id: 'wyjatek-i-traceback',
+      haslo: 'wyjątek i traceback',
+      jednymZdaniem: 'Program przerywa się i zostawia adres: co, gdzie, którą drogą. To nie ocena.',
+      rozwiniecie:
+        'Zły plik wejściowy nie wywala procesu. Interpreter podnosi wyjątek i wypisuje traceback. Czyta się od dołu: ostatnia linia mówi CO, przedostatnia GDZIE. Reszta to droga, zwykle nieistotna.',
+      skladnia: 'Traceback (most recent call last):\n  File "app.py", line 4, in <module>\nValueError: ...',
+      przyklad: {
+        kod: 'int("abc")',
+        wynik: "ValueError: invalid literal for int() with base 10: 'abc'",
+        coSieDzieje: 'Ostatnia linia: rodzaj błędu i komunikat. Linia wyżej: twój plik i numer.',
+      },
+      dlaczegoTak: 'Cichy zły wynik jest droższy niż głośne zatrzymanie. Python wybiera głośno.',
+      pulapka: 'Pusty `except:` zamienia adres w ciszę. Program leci dalej z niepełnymi danymi.',
+      pytanie: 'Czerwony traceback — od której linii zaczynasz czytać i dlaczego?',
+      zrodla: ['E-03'],
+    },
+    {
+      id: 'srodowisko-wirtualne',
+      haslo: 'środowisko wirtualne',
+      jednymZdaniem: 'Osobna półka bibliotek dla jednego projektu. Bez niej dwa projekty walczą o wersje.',
+      rozwiniecie:
+        'Od 3.5 `venv` jest oficjalnie zalecanym mechanizmem. Każdy projekt dostaje własny interpreter i własne pakiety. Na innym komputerze odtwarzasz półkę z pliku wymagań, nie „z tego, co mam zainstalowane".',
+      skladnia: 'python -m venv .venv',
+      przyklad: {
+        kod: 'python -m venv .venv\n.venv\\Scripts\\Activate.ps1',
+        wynik: '(.venv) PS>',
+        coSieDzieje: 'Druga linia jest dla Windows. Bez aktywacji `pip` idzie w globalną półkę.',
+      },
+      dlaczegoTak: 'Ten sam język, różne projekty, różne wersje pandas. Izolacja jest pojęciem ze słownika języka, nie trikiem.',
+      pytanie: 'Otwierasz drugi projekt i pandas ma inną wersję. Gdzie powinna leżeć każda z nich?',
+      zrodla: ['E-14', 'E-27', 'E-28'],
+    },
+    {
+      id: 'przestrzen-nazw',
+      haslo: 'przestrzeń nazw',
+      jednymZdaniem: 'Słownik, w którym żyje imię. Python nie „nie widzi" linii — patrzy w zły słownik.',
+      rozwiniecie:
+        'Są trzy: lokalna (wewnątrz funkcji), globalna (plik) i wbudowana (`print`, `len`). Szukanie idzie od środka na zewnątrz. Przypisanie gdziekolwiek w funkcji rezerwuje imię jako lokalne w całej funkcji — nawet w liniach powyżej.',
+      skladnia: 'lokalna ⊂ plik ⊂ wbudowana',
+      przyklad: {
+        kod: 'x = 1\ndef f():\n    print(x)\n    x = 2\nf()',
+        wynik: 'UnboundLocalError: cannot access local variable \'x\' where it is not associated with a value',
+        coSieDzieje: 'Sam fakt `x = 2` niżej czyni `x` lokalnym. `print(x)` wyżej czyta lokalne, które jeszcze nie istnieje.',
+      },
+      dlaczegoTak: 'Jedna reguła zamiast zgadywania „które x". Czytanie sięga na zewnątrz; przypisanie tworzy lokalne.',
+      pytanie: 'Dlaczego `print(x)` pada, skoro `x = 1` stoi nad funkcją?',
+      zrodla: ['E-07', 'E-23', 'E-24'],
+    },
+    {
+      id: 'modul-i-pakiet',
+      haslo: 'moduł i pakiet',
+      jednymZdaniem: 'Plik z własnym słownikiem imion. Pakiet to taki plik, który może zawierać kolejne.',
+      rozwiniecie:
+        'Import nie wkleja kodu — ładuje słownik i daje ci do niego dostęp przez kropkę. Zanim napiszesz funkcję, sprawdź, czy ktoś już ją napisał i leży w bibliotece.',
+      skladnia: 'import math\nfrom pathlib import Path',
+      przyklad: {
+        kod: 'import math\nprint(math.sqrt(9))',
+        wynik: '3.0',
+        coSieDzieje: '`sqrt` żyje w słowniku modułu `math`, nie w twoim pliku.',
+      },
+      dlaczegoTak: 'Jedno imię, jeden słownik. Bez tego `open` z twojego pliku zgłuszałoby wbudowane `open`.',
+      pytanie: 'Po `import math` piszesz `sqrt(9)` i pada. Czego brakuje?',
+      zrodla: ['E-13'],
+    },
+    {
+      id: 'eafp',
+      haslo: 'EAFP',
+      jednymZdaniem: 'Łatwiej prosić o wybaczenie niż o pozwolenie: spróbuj, a gdy nie wyjdzie — złap wyjątek.',
+      rozwiniecie:
+        'Oficjalna nazwa ze słownika języka. Dlatego w Pythonie widuje się `try` tam, gdzie w innym języku było `if klucz in słownik`. To nie lenistwo — to założenie, że typowy przypadek istnieje, a brak jest wyjątkiem.',
+      skladnia: 'try:\n    v = d[k]\nexcept KeyError:\n    v = 0',
+      przyklad: {
+        kod: 'd = {"a": 1}\ntry:\n    print(d["b"])\nexcept KeyError:\n    print("brak")',
+        wynik: 'brak',
+        coSieDzieje: 'Dostęp do nieistniejącego klucza jest wyjątkiem, nie ciszą. Łapiesz ten jeden rodzaj.',
+      },
+      dlaczegoTak: 'Norma języka mówi wprost: błędy nie powinny przechodzić po cichu, chyba że wyciszysz je świadomie.',
+      pulapka: '`except:` bez rodzaju łyka wszystko, łącznie z Ctrl+C i literówką w nazwie.',
+      pytanie: 'Dlaczego pusty `except:` jest gorszy niż brak `try` w ogóle?',
+      fiszka: true,
+      zrodla: ['E-15', 'E-46'],
+    },
+    {
+      id: 'ndarray',
+      haslo: 'ndarray',
+      jednymZdaniem: 'Tablica jednego rodzaju wartości, stałego rozmiaru. Nie jest „szybszą listą".',
+      rozwiniecie:
+        'Rdzeń NumPy. Wszystkie komórki mają ten sam rodzaj, więc ten sam rozmiar w pamięci — stąd da się po nich skakać stałym krokiem. Zmiana długości tworzy nową tablicę i usuwa starą. Lista Pythona rośnie; ta nie.',
+      skladnia: 'import numpy as np\na = np.array([1, 2, 3])',
+      przyklad: {
+        kod: 'import numpy as np\na = np.array([1, 2, 3])\nprint(a.dtype)\nprint(a.shape)',
+        wynik: 'int64\n(3,)',
+        coSieDzieje: '`dtype` to rodzaj wszystkich komórek. `shape` to długość w każdym wymiarze.',
+      },
+      dlaczegoTak: 'Jednorodność jest ceną i zyskiem. Mieszana lista tego nie obiecuje, więc nie leci w skompilowanym C.',
+      pytanie: 'Dlaczego `np.array([1, 2, 3]).append(4)` to zły odruch z listy?',
+      zrodla: ['E-54', 'E-55', 'E-56'],
+    },
+    {
+      id: 'wektoryzacja',
+      haslo: 'wektoryzacja',
+      jednymZdaniem: 'Brak jawnej pętli w twoim kodzie. Pętla nadal się wykonuje — w skompilowanym C.',
+      rozwiniecie:
+        'NumPy definiuje to jako brak pętli w kodzie, nie jako zniknięcie pracy. Iteracja idzie po jednorodnej pamięci stałym krokiem. Przy kilku wartościach zwykła lista bywa szybsza; zysk widać na dużych zbiorach.',
+      skladnia: 'b = a * 2          # nie: for x in a',
+      przyklad: {
+        kod: 'import numpy as np\na = np.array([1, 2, 3])\nprint(a * 2)',
+        wynik: '[2 4 6]',
+        coSieDzieje: 'Mnożenie idzie przez całą tablicę. Nie piszesz `for`.',
+      },
+      dlaczegoTak: 'Interpreter nie pyta każdej komórki „czym jesteś?". Wie z góry, bo wszystkie są tym samym.',
+      pulapka: 'Dokumentacja pandas zaleca `apply` wobec ręcznej pętli i jednocześnie piętnuje go wobec operacji na całej kolumnie. Trzy szczeble, nie dwa obozy.',
+      pytanie: 'Dlaczego operacja na całej tablicy jest szybsza, skoro pracy jest tyle samo?',
+      fiszka: true,
+      zrodla: ['E-52', 'E-55', 'E-61', 'E-38'],
+    },
+    {
+      id: 'dataframe',
+      haslo: 'DataFrame',
+      jednymZdaniem: 'Tabela w pamięci: kolumny mają rodzaj, wiersze mają etykiety.',
+      rozwiniecie:
+        'pandas. Zanim cokolwiek policzysz, patrzysz na kształt, rodzaje kolumn i kilka pierwszych wierszy. Jedna komórka z tekstem w kolumnie liczb zmienia rodzaj całej kolumny — suma zamienia się w sklejanie.',
+      skladnia: 'df.shape\ndf.dtypes\ndf.head()',
+      przyklad: {
+        kod: 'import pandas as pd\ndf = pd.DataFrame({"n": [1, 2, "brak"]})\nprint(df.dtypes)\nprint(df["n"].sum())',
+        wynik: 'n    object\ndtype: object\n12brak',
+        coSieDzieje: 'Trzecia komórka zmieniła kolumnę na tekst. `sum` skleiło, nie dodało.',
+      },
+      dlaczegoTak: 'Tabela bez znanego rodzaju kolumn to Excel, w którym każda komórka kłamie osobno. Trzy linie przed liczeniem są tańsze niż godzina po dziwnym wyniku.',
+      pytanie: 'Wczytujesz CSV, sumujesz kolumnę i wychodzi sklejony tekst. Co sprawdzić najpierw?',
+      zrodla: ['E-29', 'E-40'],
+    },
+    {
+      id: 'kopia-przy-zapisie',
+      haslo: 'kopia przy zapisie',
+      jednymZdaniem: 'Od pandas 3.0 każdy krok indeksowania zachowuje się jak kopia. Łańcuchowe przypisanie nie działa nigdy.',
+      rozwiniecie:
+        'Copy-on-Write jest jedynym trybem. `SettingWithCopyWarning` usunięto, bo nie było już czego ostrzegać: przypisanie `df[kol][wiersz] = x` nie rusza oryginału. Opcja `mode.copy_on_write` nie ma efektu i zniknie.',
+      skladnia: 'df.loc[wiersz, kol] = x',
+      przyklad: {
+        kod: 'import pandas as pd\ndf = pd.DataFrame({"n": [1, 2]})\ndf["n"][0] = 9\nprint(df["n"][0])',
+        wynik: '1',
+        coSieDzieje: 'Łańcuch zrobił kopię i zapisał w niej. Oryginał bez zmian. Bez ostrzeżenia.',
+      },
+      dlaczegoTak: 'Stare materiały uczą „uważaj na ostrzeżenie" i „włącz CoW opcją". Oba zdania są martwe.',
+      pulapka: 'Obronne `.copy()` z nawyku przy dużych tabelach było podatkiem za niepewność, której już nie ma.',
+      pytanie: 'Dlaczego `df[kol][i] = x` milczy i nic nie zmienia, a kiedyś tylko ostrzegało?',
+      fiszka: true,
+      zrodla: ['E-42', 'E-43', 'E-49', 'E-50', 'E-51'],
+    },
+  ],
+
+  skladnia: [
+    {
+      id: 'metody-listy',
+      haslo: 'metody listy',
+      jednymZdaniem: 'Tutorial pokazuje sześć na przykładzie; resztę tylko wymienia z nazwy. To granica pierwszego etapu.',
+      rozwiniecie:
+        'Pokazane: `append`, `count`, `index`, `reverse`, `sort`, `pop`. `del` usuwa po indeksie i nic nie zwraca; `pop()` zwraca wartość. Reszta poczeka, aż któraś z szóstki nie wystarczy.',
+      skladnia: 'append  count  index\nreverse  sort  pop',
+      przyklad: {
+        kod: 'a = [3, 1, 3]\na.append(2)\nprint(a.count(3))\nprint(a.pop())',
+        wynik: '2\n2',
+        coSieDzieje: '`count` liczy trójki. `pop` zdejmuje ostatnią i ją oddaje. Lista zostaje `[3, 1, 3]`.',
+      },
+      dlaczegoTak: 'Oficjalny tutorial sam nie próbuje omówić każdej funkcji. Pokazane na przykładzie jest lepszą miarą niż spis treści kursu.',
+      pytanie: 'Chcesz zdjąć ostatni element i go użyć. `del a[-1]` czy `a.pop()` — która oddaje wartość?',
+      zrodla: ['E-62', 'E-68', 'E-04'],
+    },
+    {
+      id: 'slownik-w-praktyce',
+      haslo: 'słownik w praktyce',
+      jednymZdaniem: 'Osiem operacji pokrywa codzienne użycie: wstaw, czytaj, usuń, sprawdź, przejdź.',
+      rozwiniecie:
+        'Klucz musi dać się haszować — lista nie przejdzie, krotka przejdzie tylko gdy sama zawiera rzeczy niezmienialne. `d.get(k)` oddaje `None` zamiast wyjątku, gdy klucza nie ma.',
+      skladnia: 'd[k] = v   d.get(k)\ndel d[k]   d.items()\nlist(d)    sorted(d)   k in d',
+      przyklad: {
+        kod: 'd = {"miasto": "Słupsk"}\nprint(d.get("woj"))\nprint("miasto" in d)',
+        wynik: 'None\nTrue',
+        coSieDzieje: '`get` nie pada. `in` pyta o klucz, nie o wartość.',
+      },
+      dlaczegoTak: 'Słownik jest tabelą skoków po kluczu. Lista jest kolejką po pozycji. To dwa różne pytania do danych.',
+      pytanie: 'Dlaczego `d[[1, 2]] = "x"` padnie, a `d[(1, 2)] = "x"` nie?',
+      zrodla: ['E-63', 'E-09', 'E-67'],
+    },
+    {
+      id: 'rozpakowanie-krotki',
+      haslo: 'rozpakowanie krotki',
+      jednymZdaniem: 'Tutorial pokazuje dla krotek trzy rzeczy: indeks, zagnieżdżenie i rozpakowanie. Reszta jest listą.',
+      rozwiniecie:
+        'Krotka to nie „lista, której nie wolno zmieniać". Jest po to, by kilka wartości iść razem jako jedna, w stałej kolejności. Rozpakowanie nazywa pozycje.',
+      skladnia: 'x, y, z = punkt',
+      przyklad: {
+        kod: 'punkt = (10, 20)\nx, y = punkt\nprint(x, y)',
+        wynik: '10 20',
+        coSieDzieje: 'Lewa strona nadaje imiona pozycjom. Liczba imion musi zgadzać się z długością.',
+      },
+      dlaczegoTak: 'Indeks `punkt[0]` nic nie mówi. `x, y = punkt` mówi: to współrzędne.',
+      pytanie: 'Kiedy krotka, a kiedy lista — jeśli „nie wolno zmieniać" to za mało?',
+      zrodla: ['E-64', 'E-69'],
+    },
+    {
+      id: 'f-string',
+      haslo: 'f-string',
+      jednymZdaniem: 'Sklejanie tekstu bez plusów i bez zgadywania spacji.',
+      rozwiniecie:
+        'W nawiasach klamrowych liczy się wyrażenie, wynik wpada w napis. To nie formatowanie „na końcu" — widać, co gdzie staje, w miejscu pisania.',
+      skladnia: 'f"{miasto}: {ludnosc} osób"',
+      przyklad: {
+        kod: 'miasto = "Słupsk"\nludnosc = 90_000\nprint(f"{miasto}: {ludnosc} osób")',
+        wynik: 'Słupsk: 90000 osób',
+        coSieDzieje: 'Nawiasy wstawiają wartości. Reszta napisu stoi dosłownie, łącznie ze spacją.',
+      },
+      dlaczegoTak: '`miasto + ": " + str(ludnosc)` gubi spacje i rzuca, gdy zapomnisz `str`. Tutaj rodzaj idzie przez `{}`.',
+      pytanie: 'Co się stanie, gdy w `f"{x}"` `x` będzie liczbą — trzeba ją ręcznie zamienić na tekst?',
+      zrodla: ['E-29'],
+    },
+    {
+      id: 'with-open',
+      haslo: 'with open',
+      jednymZdaniem: 'Plik zamyka się sam, nawet gdy linia po drodze padnie.',
+      rozwiniecie:
+        '`with` to nie ozdoba. Gwarantuje sprzątnięcie. Bez niego `open` zostawia uchwyt do pliku, gdy wyjątek przerwie funkcję w połowie.',
+      skladnia: "with open('dane.csv', encoding='utf-8') as f:",
+      przyklad: {
+        kod: "with open('dane.csv', encoding='utf-8') as f:\n    wiersz = f.readline()\nprint('zamknięty')",
+        wynik: 'zamknięty',
+        coSieDzieje: 'Po bloku `with` plik jest zamknięty. `encoding` mówi, jak czytać polskie znaki.',
+      },
+      dlaczegoTak: 'Windows i polskie CSV kłócą się o kodowanie. `utf-8` trzeba podać, nie zgadnąć.',
+      pulapka: 'Pusty plik, jeden wiersz, brakująca kolumna — trzy próbki brzegowe przed właściwym wczytaniem.',
+      pytanie: 'Dlaczego `f = open(...)` bez `with` jest gorsze, gdy w środku leci wyjątek?',
+      zrodla: ['E-29'],
+    },
+    {
+      id: 'list-comprehension',
+      haslo: 'list comprehension',
+      jednymZdaniem: 'Zbudowanie listy w jednej linii zamiast pętli z `append`.',
+      rozwiniecie:
+        'To kompaktowe przerobienie sekwencji. Filtr `if` stoi na końcu. Gdy linia przestaje mieścić się w głowie, wracasz do zwykłej pętli — norma języka ceni czytelność wyżej niż zwięzłość.',
+      skladnia: '[x * 2 for x in liczby if x > 0]',
+      przyklad: {
+        kod: 'liczby = [-1, 2, 3]\nprint([x * 2 for x in liczby if x > 0])',
+        wynik: '[4, 6]',
+        coSieDzieje: 'Dla każdego `x` spełniającego warunek liczy się `x * 2`. `-1` odpada.',
+      },
+      dlaczegoTak: 'Pętla z `append` ma trzy ruchy (stwórz, przejdź, dopisz). Tu zostaje jedno zdanie: „te, które, przerób".',
+      pytanie: 'Gdzie w `[x for x in a if x]` stoi warunek — przed `for` czy po?',
+      zrodla: ['E-11', 'E-45'],
+    },
+    {
+      id: 'ksztalt-przed-liczeniem',
+      haslo: 'kształt przed liczeniem',
+      jednymZdaniem: 'Trzy linie przed każdą analizą. Bez wyjątków.',
+      rozwiniecie:
+        'Oficjalne „10 minutes to pandas" tym startuje: ile wierszy i kolumn, jaki rodzaj każdej kolumny, jak wyglądają pierwsze wiersze. Dziwny wynik bez tych trzech linii jest zgadywaniem.',
+      skladnia: 'df.shape\ndf.dtypes\ndf.head()',
+      przyklad: {
+        kod: 'import pandas as pd\ndf = pd.DataFrame({"n": [1, 2], "m": ["a", "b"]})\nprint(df.shape)\nprint(df.dtypes)',
+        wynik: '(2, 2)\nn     int64\nm    object\ndtype: object',
+        coSieDzieje: '`shape` to wiersze × kolumny. `dtypes` — rodzaj per kolumna, zanim cokolwiek dodasz.',
+      },
+      dlaczegoTak: 'Tutorial sam kończy się pułapką. Kształt przed liczeniem jest jedyną tarczą, która nic nie kosztuje.',
+      pytanie: 'Wczytujesz CSV z kolumną liczb. Sumujesz i wychodzi tekst. Która z trzech linii powiedziała ci to wcześniej?',
+      fiszka: true,
+      zrodla: ['E-29', 'E-33', 'E-40'],
+    },
+    {
+      id: 'selekcja',
+      haslo: 'selekcja',
+      jednymZdaniem: 'Największa sekcja oficjalnego wprowadzenia. Etykieta, pozycja albo warunek — trzy drzwi, nie jedno.',
+      rozwiniecie:
+        '`loc` idzie etykietą, `iloc` pozycją (od zera), `df[df["A"] > 0]` warunkiem na kolumnie. Mieszanie drzwi to najczęstszy `ValueError` początkującego.',
+      skladnia: 'df.loc[etykieta]\ndf.iloc[pozycja]\ndf[df["A"] > 0]',
+      przyklad: {
+        kod: 'import pandas as pd\ndf = pd.DataFrame({"A": [1, 2, 3]}, index=["x", "y", "z"])\nprint(df.loc["y"])\nprint(df.iloc[1])',
+        wynik: 'A    2\nName: y, dtype: int64\nA    2\nName: y, dtype: int64',
+        coSieDzieje: '`loc["y"]` i `iloc[1]` trafiają w ten sam wiersz, innym kluczem. Indeks nie jest numerem wiersza.',
+      },
+      dlaczegoTak: 'Po kopia-przy-zapisie jedyny pewny zapis to `df.loc[wiersz, kol] = x`. Łańcuch `df[kol][i]` milczy.',
+      pytanie: 'Index to `["x","y","z"]`. `df.iloc[0]` i `df.loc[0]` — które padnie?',
+      zrodla: ['E-30', 'E-39', 'E-43'],
+    },
+    {
+      id: 'braki-danych',
+      haslo: 'braki danych',
+      jednymZdaniem: 'Cztery narzędzia, nie dwadzieścia. Brak w kolumnie całkowitej cicho zmienia ją na ułamek.',
+      rozwiniecie:
+        '`dropna`, `fillna`, `reindex`, `pd.isna`. Wprowadzenie pustki do kolumny liczb całkowitych zamienia ją na zmiennoprzecinkową — bo liczby całkowite nie mają miejsca na „nie wiadomo".',
+      skladnia: 'dropna()  fillna()\nreindex()  pd.isna()',
+      przyklad: {
+        kod: 'import pandas as pd\ns = pd.Series([1, 2])\ns.loc[2] = pd.NA\nprint(s.dtype)',
+        wynik: 'Float64',
+        coSieDzieje: 'Trzecia komórka-brak zmieniła rodzaj całej serii. Nie było komunikatu o błędzie.',
+      },
+      dlaczegoTak: 'Cichy brak jest w tej dziedzinie regułą. Dlatego `dtypes` czyta się przed sumą, nie po niej.',
+      pytanie: 'Dodałeś pustą komórkę do kolumny `int` i typy się zmieniły. Co pandas zrobił zamiast paść?',
+      zrodla: ['E-31', 'E-40'],
+    },
+    {
+      id: 'laczenie-i-grupowanie',
+      haslo: 'łączenie i grupowanie',
+      jednymZdaniem: 'Dwie tabele w jedną i podsumowanie po kategorii. Najczęstsze pytania do danych.',
+      rozwiniecie:
+        '`merge` skleja po wspólnej kolumnie. `groupby` zwija wiersze o tej samej etykiecie do jednej liczby. Złe złączenie wygląda jak sukces: wierszy przybywa albo ubywa, a skrypt się kończy.',
+      skladnia: "df.merge(gminy, on='teryt')\ndf.groupby('woj')['ludnosc'].sum()",
+      przyklad: {
+        kod: 'import pandas as pd\na = pd.DataFrame({"id": [1, 1], "v": [10, 20]})\nb = pd.DataFrame({"id": [1], "n": ["A"]})\nprint(a.merge(b, on="id"))',
+        wynik: '   id   v  n\n0   1  10  A\n1   1  20  A',
+        coSieDzieje: 'Klucz `1` po lewej jest dwa razy. Złączenie rozmnaża, nie paruje — dwa wiersze, nie jeden.',
+      },
+      dlaczegoTak: 'To samo pytanie wraca w SQL jako JOIN. Mechanika jest jedna: klucz, krotność, puste strony.',
+      pytanie: 'Lewa tabela ma dwa wiersze z tym samym kluczem. Ile wierszy da INNER z prawą, która ma jeden?',
+      zrodla: ['E-29'],
+    },
+    {
+      id: 'venv-windows',
+      haslo: 'venv na Windows',
+      jednymZdaniem: 'Ta sama półka, inna ścieżka aktywacji. Instrukcja z `bin/activate` tu nie zadziała.',
+      rozwiniecie:
+        'Tworzenie jest wspólne: `python -m venv .venv`. Aktywacja na tej maszynie idzie przez `Scripts\\Activate.ps1`. ExecutionPolicy bywa zablokowana — wtedy `python -m pip` z pełną ścieżką do `.venv`.',
+      skladnia: 'python -m venv .venv\n.venv\\Scripts\\Activate.ps1',
+      przyklad: {
+        kod: 'python -m venv .venv\n.venv\\Scripts\\python.exe -m pip install pandas',
+        wynik: 'Successfully installed pandas-...',
+        coSieDzieje: 'Instalacja przez interpreter z półki, bez aktywacji. Pakiet nie idzie w globalną.',
+      },
+      dlaczegoTak: 'Dokumentacja podaje komendy per system. Kopiowanie linijki z macOS na Windows to cichy błąd pierwszego dnia.',
+      pytanie: 'Aktywacja z tutoriala linuxowego pada. Który plik w `.venv` odpalasz na Windows?',
+      zrodla: ['E-27', 'E-28'],
+    },
+    {
+      id: 'wciecia-i-nazwy',
+      haslo: 'wcięcia i nazwy',
+      jednymZdaniem: 'Cztery reguły widać pierwszego dnia w cudzym repozytorium. To nie ozdoba — kod czyta się częściej, niż pisze.',
+      rozwiniecie:
+        'Cztery spacje, linia do 79 znaków, `snake_case` dla funkcji i imion, `WIELKIE_LITERY` dla stałych. Czytelność jest normą języka; te cztery są jej widać-od-progu częścią.',
+      skladnia: '4 spacje wcięcia\nlinia do 79 znaków\nsnake_case\nSTALE_WIELKIMI',
+      przyklad: {
+        kod: 'MAX_N = 10\n\ndef liczba_wierszy(ramka):\n    return len(ramka)',
+        wynik: '(plik przechodzi linter)',
+        coSieDzieje: 'Wcięcie składa blok — w Pythonie nie ma `{}`. Nazwa funkcji jest zdaniem, nie skrótem.',
+      },
+      dlaczegoTak: 'PEP 8 stoi na „readability counts". Styl, którego nie widać w pierwszym pliku, nie jest stylem zespołu.',
+      pytanie: 'Dlaczego wcięcie w Pythonie nie jest sprawą gustu, tylko składni?',
+      zrodla: ['E-25', 'E-26', 'E-45'],
+    },
+  ],
+
+  praktyka: [
+    {
+      id: 'wczytaj-zobacz-policz-zapisz',
+      haslo: 'wczytaj, zobacz, policz, zapisz',
+      jednymZdaniem: 'Najmniejsza próbka, trzy linie kształtu, jedna liczba sprawdzona ręcznie, zapis do nowego pliku.',
+      rozwiniecie:
+        'Źródła nie nadpisujesz. Gdy plik nie mieści się w pamięci, nie „optymalizujesz Pythona" — liczysz tam, gdzie dane leżą. To naturalne wejście w SQL, nie porażka narzędzia. Trzy próbki brzegowe: pusty, jeden wiersz, brakująca kolumna.',
+      skladnia: "df = pd.read_csv('proba.csv')\nprint(df.shape, df.dtypes)\nwynik.to_csv('out.csv')",
+      przyklad: {
+        kod: "df = pd.read_csv('proba.csv')\nprint(df.shape)\nprint(df.dtypes)\nprint(df.head())",
+        wynik: '(20, 4)\n... dtypes ...\n   kol1 kol2',
+        coSieDzieje: 'Próbka, nie cały zrzut. Kształt i rodzaje przed jakąkolwiek sumą. `head` pokazuje, czy wczytanie w ogóle trafiło w kolumny.',
+      },
+      dlaczegoTak: 'Kto umie, naprawia własny plik bez pytania. Różnica to nawyk oglądania, nie kurs do końca.',
+      pulapka: 'Polskie znaki w innym kodowaniu, przecinek dziesiętny, kolumna-widmo z BOM. To nie „dziwne dane" — to pierwszy dzień.',
+      pytanie: 'Kiedy Python przestaje być właściwym narzędziem do tego, co robisz?',
+      fiszka: true,
+      zrodla: ['E-29', 'E-30', 'E-40'],
+    },
+    {
+      id: 'trzy-szczeble',
+      haslo: 'trzy szczeble',
+      jednymZdaniem: 'Pętla po wierszach jest wolna. `apply` jest lepsze od niej i wciąż wolne. Operacja na kolumnie schodzi do C.',
+      rozwiniecie:
+        'Dokumentacja pandas nazywa iterację po swoich obiektach wprost wolną. `apply` zaleca wobec ręcznej pętli i w rozdziale o wydajności stawia jako przykład kodu wolnego (~113 ms wobec ~911 µs na tablicy). Cython i numba są po usunięciu pętli, nie zamiast.',
+      skladnia: 'df["n"] * 2          # szczebel 3\ndf["n"].apply(fn)    # 2\nfor _, w in df.iterrows()  # 1',
+      przyklad: {
+        kod: 'df["podwoj"] = df["n"] * 2',
+        wynik: '(kolumna policzona bez pętli w twoim pliku)',
+        coSieDzieje: 'Mnożenie idzie przez całą kolumnę. Nie piszesz `for`. Nie wołasz `apply`.',
+      },
+      dlaczegoTak: 'Dwie strony dokumentacji mają rację na swoim poziomie. Kompendium pokazuje hierarchię, nie przykazanie.',
+      pulapka: '`iterrows()` nie zachowuje rodzajów kolumn i zapis w pętli nie rusza oryginału.',
+      pytanie: 'Masz milion wierszy i dopisujesz kolumnę pętlą. Co jest z tym nie tak — i co jest środkowym szczeblem, nie celem?',
+      fiszka: true,
+      zrodla: ['E-34', 'E-35', 'E-36', 'E-37', 'E-38'],
+    },
+    {
+      id: 'traceback-od-dolu',
+      haslo: 'traceback od dołu',
+      jednymZdaniem: 'Ostatnia linia: CO. Przedostatnia: GDZIE. Do wyszukiwarki idziesz dopiero po tych dwóch.',
+      rozwiniecie:
+        'Reszta to droga przez cudze biblioteki. Gdy błąd leci z wnętrza pandas, szukasz ostatniej linii wskazującej TWÓJ plik — tam jest twoja pomyłka, nie ich.',
+      skladnia: 'czytaj od dołu:\n  1. typ i komunikat\n  2. plik:linia',
+      przyklad: {
+        kod: 'int("")',
+        wynik: "ValueError: invalid literal for int() with base 10: ''",
+        coSieDzieje: 'CO = `ValueError` i pusty napis. GDZIE = linia z `int("")`. Szukanie „ValueError int" bez numeru linii jest gorsze.',
+      },
+      dlaczegoTak: 'Adres, nie ocena. Czerwony zrzut jest najdokładniejszą informacją dnia.',
+      pytanie: 'Traceback ma dwadzieścia linii w pandas i jedną w twoim pliku. Którą czytasz drugą, po komunikacie?',
+      zrodla: ['E-03'],
+    },
+    {
+      id: 'zakres-nazwy',
+      haslo: 'zakres nazwy',
+      jednymZdaniem: 'Przypisanie w dolnej linii psuje odczyt w górnej. `global` jest wyjątkiem, który trzeba powiedzieć wprost.',
+      rozwiniecie:
+        'Czytanie sięga na zewnątrz. Przypisanie tworzy lokalne w całej funkcji. Stąd `UnboundLocalError` w linii, która wygląda niewinnie. `global x` mówi: to przypisanie dotyczy słownika pliku, nie lokalnego.',
+      skladnia: 'def f():\n    global x\n    x = 2',
+      przyklad: {
+        kod: 'x = 1\ndef f():\n    global x\n    x = 2\nf()\nprint(x)',
+        wynik: '2',
+        coSieDzieje: 'Bez `global` `x = 2` byłoby lokalne, a `print(x)` na zewnątrz wciąż 1. Z `global` obie strony widzą to samo imię.',
+      },
+      dlaczegoTak: 'Domyślnie funkcja nie rusza imion pliku. To ochrona, nie kaprys. `global` zdejmuje ją jawnie.',
+      pytanie: 'Bez `global`, z `x = 2` na dole funkcji — co zobaczy `print(x)` w pierwszej linii tej funkcji?',
+      fiszka: true,
+      zrodla: ['E-23', 'E-24'],
+    },
+    {
+      id: 'argument-domyslny',
+      haslo: 'argument domyślny',
+      jednymZdaniem: 'Wartość z nawiasu w definicji powstaje raz, nie przy każdym wołaniu. Lista w nawiasie pamięta poprzednie dopiski.',
+      rozwiniecie:
+        'Dokumentacja zaleca wprost: daj `None` i stwórz nową listę w środku. Trzy wywołania z domyślną listą to trzy dopiski do tej samej listy.',
+      skladnia: 'def f(x, acc=None):\n    if acc is None:\n        acc = []',
+      przyklad: {
+        kod: 'def f(x, acc=[]):\n    acc.append(x)\n    return acc\nprint(f(1))\nprint(f(2))',
+        wynik: '[1]\n[1, 2]',
+        coSieDzieje: 'Drugie wołanie nie dostało nowej listy. Dostało tę, którą pierwsze już zmieniło.',
+      },
+      dlaczegoTak: 'Domyślne liczą się przy definiowaniu funkcji, bo wtedy powstaje obiekt funkcji. Nie przy starcie wywołania.',
+      pytanie: 'Wołasz trzy razy `f()` z `acc=[]` w definicji. Ile elementów ma lista po trzecim razie, jeśli za każdym razem dopisujesz jeden?',
+      fiszka: true,
+      zrodla: ['E-22'],
+    },
+    {
+      id: 'nie-kopiuj-obronnie',
+      haslo: 'nie kopiuj obronnie',
+      jednymZdaniem: 'Ostrzeżenie, które kazało kopiować „na wszelki wypadek", zostało usunięte. Kopiuj, gdy chcesz drugą tabelę, nie ze strachu.',
+      rozwiniecie:
+        '`SettingWithCopyWarning` istniało, bo łańcuch czasem działał. Teraz nie działa nigdy. `.copy()` przy każdej selekcji było podatkiem. Zostań przy `loc` i kopiuj jawnie, gdy druga tabela jest celem, nie zaklęciem.',
+      skladnia: 'inne = df.loc[df["a"] > 0].copy()  # tylko gdy chcesz drugą\ndf.loc[i, "a"] = x               # zapis',
+      przyklad: {
+        kod: 'df.loc[0, "n"] = 9',
+        wynik: '(oryginał zmieniony, bez ostrzeżenia i bez .copy())',
+        coSieDzieje: '`loc` zapisuje w tabeli. Łańcuch `df[kol][i]` nie. Nie dokładamy `.copy()` „żeby było".',
+      },
+      dlaczegoTak: 'Materiały z 2022 uczą nawyku, którego przedmiot zniknął w 3.0. Nawyk został.',
+      pytanie: 'Widzisz w starym kodzie `.copy()` po każdym `df[...]`. Kiedy to zostawiasz, a kiedy wyrzucasz?',
+      zrodla: ['E-49', 'E-50', 'E-21'],
+    },
+    {
+      id: 'broadcasting',
+      haslo: 'broadcasting',
+      jednymZdaniem: 'Dopasowanie kształtów od prawej. Zgodność nie znaczy, że wynik zmieści się w pamięci.',
+      rozwiniecie:
+        'Wymiary są zgodne, gdy równe albo gdy jeden wynosi 1. Pętla znów idzie do C. Dla niektórych algorytmów dokumentacja NumPy ostrzega: zużywa niepotrzebnie duże ilości pamięci. Zgodny kształt ≠ tani kształt.',
+      skladnia: 'a.shape  (3, 1)\nb.shape  (1, 4)\n# wynik  (3, 4)',
+      przyklad: {
+        kod: 'import numpy as np\na = np.array([[1], [2], [3]])\nb = np.array([10, 20])\nprint((a + b).shape)\nprint(a + b)',
+        wynik: '(3, 2)\n[[11 21]\n [12 22]\n [13 23]]',
+        coSieDzieje: 'Kolumna 3×1 i wiersz 2 dopasowały się do 3×2. Każda para się dodała. Wynik jest większy niż którykolwiek składnik.',
+      },
+      dlaczegoTak: 'To reguła dopasowania, nie magia. Gdy wynik jest iloczynem wymiarów, pamięć rośnie zanim zobaczysz liczbę.',
+      pytanie: 'Kształty (1000, 1) i (1, 1000). Jaki kształt ma suma — i czemu to może boleć?',
+      zrodla: ['E-57', 'E-58', 'E-59', 'E-60'],
+    },
+    {
+      id: 'krotka-i-zawartosc',
+      haslo: 'krotka i zawartość',
+      jednymZdaniem: 'Sztywny jest pojemnik, nie to, co w środku. Lista w krotce nadal jest listą.',
+      rozwiniecie:
+        '`t[0] = 8` padnie. Jeśli `t[0]` jest listą, `t[0].append(8)` przejdzie. Z tego samego: kluczem słownika może być krotka tylko wtedy, gdy sama zawiera napisy, liczby albo krotki. Lista kluczem być nie może.',
+      skladnia: 't = ([1],)\nt[0].append(2)   # wolno\n# t[0] = [2]    # nie wolno',
+      przyklad: {
+        kod: 't = ([1],)\nt[0].append(2)\nprint(t)',
+        wynik: '([1, 2],)',
+        coSieDzieje: 'Krotka dalej ma jeden element. Ten element — lista — zmienił się w miejscu.',
+      },
+      dlaczegoTak: 'Hasz klucza liczy się z wartości. Lista w środku mogłaby zmienić hasz po wstawieniu. Dlatego zakaz idzie w głąb.',
+      pytanie: 'Krotka jest niemutowalna. Czy to znaczy, że nic w niej nie może się zmienić?',
+      fiszka: true,
+      zrodla: ['E-66', 'E-67'],
+    },
+  ],
+
+  tiery: [
+    {
+      id: 't0',
+      label: 'Bez tego nic nie ruszy',
+      pozycje: ['zmienna', 'typ', 'mutowalnosc', 'wyjatek-i-traceback', 'srodowisko-wirtualne'],
+    },
+    {
+      id: 't1',
+      label: 'Buduje wprost na poprzednim',
+      pozycje: [
+        'przestrzen-nazw',
+        'eafp',
+        'modul-i-pakiet',
+        'metody-listy',
+        'slownik-w-praktyce',
+        'f-string',
+        'with-open',
+        'traceback-od-dolu',
+      ],
+    },
+    {
+      id: 't2',
+      label: 'Wymaga swobody w poprzednim',
+      pozycje: [
+        'ndarray',
+        'wektoryzacja',
+        'dataframe',
+        'ksztalt-przed-liczeniem',
+        'selekcja',
+        'braki-danych',
+        'list-comprehension',
+        'rozpakowanie-krotki',
+      ],
+    },
+    {
+      id: 't3',
+      label: 'Dalej, gdy reszta stoi',
+      pozycje: [
+        'kopia-przy-zapisie',
+        'laczenie-i-grupowanie',
+        'venv-windows',
+        'zakres-nazwy',
+        'argument-domyslny',
+        'broadcasting',
+        'krotka-i-zawartosc',
+        'wczytaj-zobacz-policz-zapisz',
+        'wciecia-i-nazwy',
+        'trzy-szczeble',
+        'nie-kopiuj-obronnie',
+      ],
+    },
+  ],
+
+  eli5: [
+    {
+      kind: 'aliasing',
+      title: 'Dlaczego dwie nazwy potrafią wskazywać tę samą listę',
+      caption:
+        'FAQ Pythona odpowiada na to wprost: przypisanie nie tworzy kopii, tylko drugą nazwę tego samego obiektu. Kliknij i zobacz, kiedy powstają dwie listy, a kiedy tylko dwa imiona jednej.',
+      zrodla: ['E-19', 'E-20', 'E-21'],
+    },
+    {
+      kind: 'default-arg',
+      title: 'Funkcja pamięta listę między wywołaniami',
+      caption: 'Wartość z nawiasu w definicji powstaje raz. Wołasz trzy razy — lista rośnie. Przełącz na None, żeby dostać nową.',
+      zrodla: ['E-22'],
+    },
+    {
+      kind: 'zakres',
+      title: 'Przypisanie w dolnej linii psuje odczyt w górnej',
+      caption: 'Samo istnienie x = 2 niżej czyni x lokalnym w całej funkcji. Przełącznik global pokazuje różnicę.',
+      zrodla: ['E-23', 'E-24'],
+    },
+    {
+      kind: 'kolumna-typ',
+      title: 'Jedna komórka z tekstem zmienia kolumnę',
+      caption: 'Suma zamienia się w sklejanie. Nie ma komunikatu o błędzie — jest zły rodzaj i zły wynik.',
+      zrodla: ['E-40'],
+    },
+    {
+      kind: 'petla-wektor',
+      title: 'Ta sama praca, dwa miejsca wykonania',
+      caption: 'Pętla w twoim pliku kontra operacja na całej kolumnie. Widać, gdzie zostaje iterator Pythona, a gdzie idzie do C.',
+      zrodla: ['E-34', 'E-52', 'E-55'],
+    },
+  ],
+}

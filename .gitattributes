@@ -1,0 +1,3 @@
+# Nowa apka (app/, React+Vite) — normalne LF, bez wymuszania EOL.
+# Reguły CRLF dla archive/legacy-monolith/ usunięte razem z archiwum (2026-08-02);
+# historia monolitu zostaje w gicie — patrz tag `pre-legacy-removal` i CHANGELOG.md.
